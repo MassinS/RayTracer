@@ -79,6 +79,15 @@ TEST_CASE("dot product includes the z coordinate")
     REQUIRE(first.dot(second) == 36);
 }
 
+TEST_CASE("cross product returns a perpendicular vector")
+{
+    const Vector first(1, 0, 0);
+    const Vector second(0, 1, 0);
+
+    requireVectorsEqual(first.cross(second), Vector(0, 0, 1));
+    requireVectorsEqual(second.cross(first), Vector(0, 0, -1));
+}
+
 TEST_CASE("length returns the vector magnitude")
 {
     const Vector vector(3, -4, 0);
