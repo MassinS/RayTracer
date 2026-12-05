@@ -1,8 +1,8 @@
 # RayTracer
 
 This repository contains a student C++ ray tracer project. The current program
-renders a shaded red sphere on a grey floor to a 400 by 300 PNG file named
-`image.png`.
+renders a shaded red sphere and a green triangle on a grey floor to a 400 by
+300 JPEG file named `image.jpg`.
 
 ## Build strategy
 
@@ -34,7 +34,7 @@ also be run from a terminal outside the editor.
 - Ninja
 - A C++17 compiler (GCC, Clang, or MSVC), unless using the dev container
 - Git and an internet connection for the initial configure, to download
-  Catch2 and LodePNG
+  Catch2, LodePNG, and stb_image_write
 - Docker, plus the VS Code Dev Containers extension or Dev Container CLI, to
   use the dev container
 
@@ -55,10 +55,10 @@ make clean
 the program. `make test` builds, then runs the Catch2 and output tests through
 CTest. `make clean` removes the generated `build/` directory.
 
-`make run` writes the PNG and prints its path:
+`make run` writes the JPEG and prints its path:
 
 ```text
-image.png
+image.jpg
 ```
 
 ## Test-driven development
@@ -67,8 +67,8 @@ Tests use [Catch2](https://github.com/catchorg/Catch2) and integrate with
 CMake's CTest runner. Tests are enabled by default. For a TDD cycle, add or
 update a test in `tests/`, run `make test` to see it fail, implement the
 behavior, then run `make test` again. Catch2 is fetched automatically by CMake
-during the first configure. LodePNG is also fetched by CMake during
-configuration.
+during the first configure. LodePNG and stb_image_write are also fetched by
+CMake during configuration.
 
 ## Contributing
 

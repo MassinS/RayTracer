@@ -8,6 +8,7 @@ add_executable(raytracer_tests
     math/test_vector.cpp
     material/test_material.cpp
     output/test_png_saver.cpp
+    output/test_jpeg_saver.cpp
     render/test_camera.cpp
     render/test_trace.cpp
     scene/test_scene.cpp

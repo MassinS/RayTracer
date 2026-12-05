@@ -148,7 +148,7 @@ This is an initial conceptual model, not a finalized software architecture.
 ### Current shaded-scene model
 
 The ray tracer shades every pixel against a scene of shapes and saves the
-result as a PNG:
+result as a JPEG:
 
 | Class | Holds | Operations | State and deferred behavior |
 |---|---|---|---|
@@ -160,11 +160,13 @@ result as a PNG:
 | `Shape` | No state | Return its nearest hit for a ray | Abstract interface implemented by concrete geometry. |
 | `Sphere` | Centre, radius, and material | Return its nearest hit | Implements `Shape`; the hit normal points out of the sphere. Shapes have materials by composition; see [ADR 0010](../adr/0010-shape-has-a-material.md). |
 | `Plane` | A point, unit normal, and material | Return its hit | Implements `Shape`; parallel rays and hits behind the origin miss. |
+| `Triangle` | Three corners and a material | Return its nearest hit | Implements `Shape`; uses Moller-Trumbore intersection. |
 | `Scene` | A unit light direction and owned shapes | Add a shape; find the nearest hit | Owns shapes through `std::unique_ptr<Shape>`. |
 | `Camera` | Eye, screen-centre vectors, and screen width | Create a ray through a pixel; render a scene into an image | Image resolution is chosen by the caller. |
 | `Image` | Width, height, and a colour per pixel | Read and set a pixel | Stores pixels privately in row-major order; knows nothing about file formats. |
 | `ImageSaver` | No state | Save a whole image to a path or throw `std::runtime_error` | Abstract output contract. |
 | `PngSaver` | No state | Save an image as PNG | Uses LodePNG behind `ImageSaver`; channel values are rounded to bytes; see [ADR 0008](../adr/0008-png-output-with-lodepng.md). |
+| `JpegSaver` | No state | Save an image as JPEG | Uses stb_image_write behind `ImageSaver` at quality 90; see [ADR 0011](../adr/0011-save-jpeg-with-stb-image-write.md). |
 
 World coordinates use x-right, y-up, z-forward, while image columns and rows
 are counted from the top left; see the proposed
